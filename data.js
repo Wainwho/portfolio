@@ -55,7 +55,7 @@ const PORTFOLIO_DATA = {
       },
       contactSubtitle:
         "Open to interesting mobile apps, AI skills, bots, dev tools, and design collaborations.",
-      footerNote: "Handcrafted with Kotlin & JS spirit · No templates",
+      footerNote: "Wain · Under a warm desk lamp",
     },
     ru: {
       pageTitle: "Wain — Kotlin- и JS-разработчик · UI/UX-дизайнер",
@@ -95,7 +95,7 @@ const PORTFOLIO_DATA = {
       },
       contactSubtitle:
         "Открыт к интересным задачам: мобильные приложения, AI-скиллы, боты, dev-инструменты и UI/UX.",
-      footerNote: "Собрано вручную в духе Kotlin & JS · Без шаблонов",
+      footerNote: "Wain · Под тёплым светом лампы",
     },
   },
 
