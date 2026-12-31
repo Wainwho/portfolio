@@ -538,21 +538,52 @@ button {
 }
 
 .hero-handle {
-  margin: 16px 0 6px;
-  font-family: var(--font-body);
-  font-size: 1.7rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: #f6dbe5;
+  margin: 8px 0;
+  font-family: var(--font-script);
+  font-size: clamp(4rem, 10vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: #fff1f6;
   text-shadow: 0 0 18px rgba(247, 154, 201, 0.22);
 }
 
 .hero-role {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+  font-size: clamp(.85rem, 3.7vw, 1rem);
+  color: #f3cedf;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 clamp(12px, 4vw, 24px);
+  border: 1px solid #ae708e;
+  border-radius: 12px;
+  font: 500 .94rem var(--font-body);
+  text-decoration: none;
+  color: #ffe5f1;
+}
+
+.hero-actions a:first-child {
+  background: #ffc5e0;
+  border-color: transparent;
+  color: #2b1020;
+}
+
+.hero-actions a:is(:hover, :focus-visible) {
+  border-color: #fff1f6;
+  box-shadow: 0 0 20px #ff9ace45;
 }
 
 /* ---------- Neon Handwritten Headings ---------- */
@@ -580,12 +611,13 @@ button {
 }
 
 .about-text {
-  max-width: 460px;
+  max-width: 500px;
+  text-wrap: pretty;
   margin: 0 auto;
   text-align: center;
   font-family: var(--font-body);
-  font-size: 0.96rem;
-  font-weight: 300;
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1.78;
   letter-spacing: 0.015em;
   color: var(--text-soft);
@@ -604,8 +636,11 @@ button {
 }
 
 .vintage-lamp--top-right {
-  top: -36px;
-  right: -178px;
+  width: 236px;
+  height: 236px;
+  top: -24px;
+  right: -222px;
+  z-index: 1;
 }
 
 .vintage-lamp--bottom-left {
@@ -877,12 +912,12 @@ button {
 
 .paper-card {
   position: relative;
-  padding: 28px 26px 32px;
+  padding: 28px 26px 54px;
   color: var(--paper-body);
   background: var(--paper-bg, #d8d2c7);
   overflow: hidden;
   /* Moody dim desk-shadow look by default; smoothly brightens on hover/focus */
-  filter: brightness(0.45) contrast(1.06) saturate(0.88);
+  filter: brightness(0.84) contrast(1.06) saturate(0.88);
   transition: filter 0.95s var(--ease-out);
   will-change: filter;
 }
@@ -1004,10 +1039,11 @@ button {
   position: relative;
   z-index: 1;
   margin: 0 0 14px;
-  font-family: var(--font-hand);
+  font-family: var(--font-body);
+  font-weight: 500;
   font-size: 0.96rem;
-  line-height: 1.5;
-  text-align: justify;
+  line-height: 1.6;
+  text-align: left;
   color: var(--paper-body);
 }
 
@@ -1520,7 +1556,7 @@ button {
   }
 
   .paper-card {
-    padding: 24px 18px 26px;
+    padding: 24px 18px 40px;
   }
 
   .paper-card-wrap {
@@ -1569,10 +1605,10 @@ button {
   }
 
   .vintage-lamp--top-right {
-    width: 228px;
-    height: 228px;
-    right: -112px;
-    top: -12px;
+    width: 132px;
+    height: 132px;
+    right: -50px;
+    top: -28px;
   }
 
   .vintage-lamp--bottom-left {

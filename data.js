@@ -11,8 +11,8 @@ const PORTFOLIO_DATA = {
     handle: "Wain",
     avatar: "assets/avatar.jpg",
     role: {
-      en: "Kotlin & JS Developer · UI/UX Designer",
-      ru: "Kotlin- и JS-разработчик · UI/UX-дизайнер",
+      en: "Android Developer · Kotlin",
+      ru: "Android-разработчик · Kotlin",
     },
   },
 
@@ -25,6 +25,8 @@ const PORTFOLIO_DATA = {
       closeMenuLabel: "Close navigation menu",
       navAriaLabel: "Section navigation",
       profileSectionLabel: "Profile",
+      viewProjects: "View projects",
+      getInTouch: "Get in touch",
       projectsTablistLabel: "Notebook pages",
       turnPageLabel: "Turn to next notebook page",
       avatarAlt: "Wain — developer portrait avatar",
@@ -63,6 +65,8 @@ const PORTFOLIO_DATA = {
       closeMenuLabel: "Закрыть меню навигации",
       navAriaLabel: "Навигация по разделам",
       profileSectionLabel: "Профиль",
+      viewProjects: "Мои проекты",
+      getInTouch: "Связаться",
       projectsTablistLabel: "Страницы тетради",
       turnPageLabel: "Перелистнуть на следующую страницу",
       avatarAlt: "Wain — аватар разработчика",
@@ -96,8 +100,8 @@ const PORTFOLIO_DATA = {
   },
 
   about: {
-    en: "Hi! I'm a Kotlin & JavaScript developer and UI/UX designer crafting cohesive digital experiences from raw concept to shipped code. From fluid mobile apps and expressive interfaces to AI skills, smart bots, and developer tools — I blend engineering rigor with tactile aesthetics so every product stands out and feels effortless to use.",
-    ru: "Привет! Я Kotlin- и JavaScript-разработчик и UI/UX-дизайнер — собираю цельные цифровые продукты от первой идеи и макета до рабочего кода. Мобильные приложения, выразительные интерфейсы, AI-скиллы, боты и инструменты для разработчиков — соединяю инженерную точность с живой эстетикой, чтобы каждый проект выделялся и ощущался естественно.",
+    en: "I design Android interfaces and build them with Jetpack Compose. I love getting the little things right, like how a card responds to a tap or a page turns in a notebook. I also build bots and web tools with JavaScript.",
+    ru: "Я сам проектирую интерфейсы для Android и собираю их в Jetpack Compose. Люблю продумывать мелочи — как карточка реагирует на касание или как в блокноте переворачивается страница. А ещё пишу ботов и веб-инструменты на JavaScript.",
   },
 
   stack: [
@@ -108,7 +112,7 @@ const PORTFOLIO_DATA = {
       tiltDeg: -2.2,
       title: {
         en: "Kotlin & Mobile",
-        ru: "Kotlin и Mobile",
+        ru: "Kotlin и Android",
       },
       description: {
         en: "Building responsive, tactile mobile applications with Kotlin, Jetpack Compose, and Coroutines. Focused on clean architecture, offline-first reliability, fluid gesture choreography, and crisp interfaces built for real everyday use.",

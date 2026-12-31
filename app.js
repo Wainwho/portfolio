@@ -104,6 +104,8 @@
       heroAvatar: document.getElementById("hero-avatar"),
       heroHandle: document.getElementById("hero-handle"),
       heroRole: document.getElementById("hero-role"),
+      heroProjects: document.getElementById("hero-projects"),
+      heroContact: document.getElementById("hero-contact"),
 
       aboutHeading: document.getElementById("about-heading"),
       aboutText: document.getElementById("about-text"),
@@ -425,6 +427,8 @@
       }
       if (els.heroHandle) els.heroHandle.textContent = data.profile.handle;
       if (els.heroRole) els.heroRole.textContent = data.profile.role[safeLang];
+      els.heroProjects.textContent = ui.viewProjects;
+      els.heroContact.textContent = ui.getInTouch;
 
       if (els.aboutHeading) els.aboutHeading.textContent = ui.headings.about;
       if (els.aboutText) els.aboutText.textContent = data.about[safeLang];
