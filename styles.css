@@ -1,0 +1,1629 @@
+/* ==========================================================================
+   Wain — Noir Desk, Vintage 3D Lamps, Torn Papers & Hardcover Notebook
+   ========================================================================== */
+
+:root {
+  --bg-void: #080305;
+  --bg-desk: #110609;
+  --bg-desk-warm: #1a0b0e;
+
+  --text-light: #f4e6ec;
+  --text-soft: #d5bec8;
+  --text-muted: #9b808c;
+
+  --neon-pink: #f79ac9;
+  --neon-core: #ffd6ea;
+  --neon-glow-1: rgba(255, 118, 186, 0.75);
+  --neon-glow-2: rgba(242, 74, 158, 0.44);
+  --neon-glow-3: rgba(210, 48, 132, 0.22);
+
+  --lamp-gold-bright: #ffe694;
+  --lamp-gold-mid: rgba(255, 206, 86, 0.72);
+  --lamp-gold-soft: rgba(245, 168, 48, 0.28);
+  --lamp-bronze-light: #3c3028;
+  --lamp-bronze-mid: #1d1614;
+  --lamp-bronze-dark: #0e0a09;
+
+  --paper-ink: #171315;
+  --paper-body: #221d1f;
+  --paper-muted: #4b4346;
+
+  --font-script: "Caveat", cursive;
+  --font-hand: "Bad Script", "Caveat", cursive;
+  --font-body: "Raleway", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --header-h: 64px;
+  --column-w: 580px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--text-light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  /* User's deep espresso wood tabletop + seamless top gradient from starry night sky */
+  background-color: #110705;
+  background-image:
+    radial-gradient(ellipse 56% 30% at 82% 38%, rgba(220, 150, 48, 0.14) 0%, transparent 62%),
+    radial-gradient(ellipse 56% 30% at 18% 76%, rgba(220, 150, 48, 0.13) 0%, transparent 62%),
+    linear-gradient(
+      180deg,
+      #050207 0px,
+      #070309 150px,
+      rgba(9, 4, 8, 0.92) 250px,
+      rgba(15, 6, 5, 0.65) 390px,
+      rgba(17, 7, 5, 0.18) 540px,
+      rgba(17, 7, 5, 0.08) 100%
+    ),
+    url("assets/wood-desk.jpg");
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% auto;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat-y;
+  background-position: top center, top center, top center, top center;
+  color: var(--text-light);
+  overflow-x: clip;
+}
+
+body.drawer-open {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: #1b0a12;
+  color: var(--neon-core);
+  border: 1px solid var(--neon-pink);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-decoration: none;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+/* ---------- Upper Starry Sky Band (Only above/around avatar, dissolving into espresso wood desk) ---------- */
+.cosmos-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 480px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 55% at 50% 24%, rgba(84, 24, 56, 0.34) 0%, transparent 68%),
+    linear-gradient(180deg, #050207 0%, #08030a 42%, rgba(17, 7, 5, 0.45) 74%, rgba(17, 7, 5, 0) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 40%, rgba(0, 0, 0, 0.55) 68%, transparent 100%);
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+/* ---------- Fixed Header & Sandwich Toggle ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-h);
+  z-index: 100;
+  transition: background-color 0.55s var(--ease-out), border-color 0.55s var(--ease-out), backdrop-filter 0.55s var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(11, 4, 8, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: rgba(247, 154, 201, 0.14);
+}
+
+.header-inner {
+  max-width: 980px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--text-light);
+  transition: opacity 0.2s ease;
+}
+
+.brand-mark:hover {
+  opacity: 0.85;
+}
+
+.brand-glyph {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--neon-pink);
+  text-shadow: 0 0 10px var(--neon-glow-1);
+}
+
+.brand-handle {
+  font-family: var(--font-script);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-light);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-lang-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 154, 201, 0.22);
+  background: rgba(20, 8, 14, 0.55);
+}
+
+.menu-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(247, 154, 201, 0.28);
+  background: rgba(18, 7, 13, 0.62);
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 16px rgba(247, 154, 201, 0.28);
+  background: rgba(34, 12, 23, 0.82);
+  outline: 2px solid transparent;
+}
+
+.menu-bar {
+  display: block;
+  width: 20px;
+  height: 1.75px;
+  border-radius: 2px;
+  background-color: var(--neon-core);
+  box-shadow: 0 0 6px var(--neon-glow-1);
+  transition: transform 0.28s var(--ease-out), opacity 0.2s ease, width 0.25s ease;
+}
+
+.menu-bar:nth-child(2) {
+  width: 15px;
+  align-self: flex-end;
+  margin-right: 11px;
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bar:nth-child(1) {
+  transform: translateY(6.75px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bar:nth-child(2) {
+  opacity: 0;
+  transform: translateX(6px);
+}
+
+.menu-toggle[aria-expanded="true"] .menu-bar:nth-child(3) {
+  transform: translateY(-6.75px) rotate(-45deg);
+}
+
+/* ---------- Slide-Over Sandwich Drawer ---------- */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(5, 2, 4, 0.68);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.48s var(--ease-out);
+}
+
+.drawer-backdrop.is-visible {
+  opacity: 1;
+}
+
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 86vw);
+  z-index: 130;
+  padding: 24px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(247, 154, 201, 0.14), transparent 55%),
+    linear-gradient(180deg, rgba(16, 6, 11, 0.97) 0%, rgba(10, 4, 7, 0.98) 100%);
+  border-left: 1px solid rgba(247, 154, 201, 0.25);
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.72);
+  transform: translateX(102%);
+  visibility: hidden;
+  transition: transform 0.56s var(--ease-out), visibility 0.56s;
+}
+
+.nav-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.drawer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(247, 154, 201, 0.15);
+}
+
+.drawer-title {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.drawer-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(247, 154, 201, 0.22);
+  background: transparent;
+  color: var(--text-light);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.drawer-close:hover,
+.drawer-close:focus-visible {
+  border-color: var(--neon-pink);
+  color: var(--neon-pink);
+  background: rgba(247, 154, 201, 0.08);
+  outline: 2px solid transparent;
+}
+
+.drawer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 28px 0 auto;
+}
+
+.drawer-link {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text-light);
+  border: 1px solid transparent;
+  opacity: 0;
+  transform: translateX(16px);
+  transition:
+    background-color 0.36s var(--ease-out),
+    border-color 0.36s var(--ease-out),
+    transform 0.52s var(--ease-out),
+    opacity 0.45s var(--ease-out);
+}
+
+.nav-drawer.is-open .drawer-link {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.nav-drawer.is-open .drawer-link:nth-child(1) { transition-delay: 0.06s; }
+.nav-drawer.is-open .drawer-link:nth-child(2) { transition-delay: 0.11s; }
+.nav-drawer.is-open .drawer-link:nth-child(3) { transition-delay: 0.16s; }
+.nav-drawer.is-open .drawer-link:nth-child(4) { transition-delay: 0.21s; }
+
+.drawer-link:hover,
+.drawer-link:focus-visible {
+  background: rgba(247, 154, 201, 0.08);
+  border-color: rgba(247, 154, 201, 0.25);
+  transform: translateX(6px);
+  transition-delay: 0s;
+  outline: 2px solid transparent;
+}
+
+.drawer-index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--neon-pink);
+  opacity: 0.85;
+}
+
+.drawer-link-text {
+  font-family: var(--font-script);
+  font-size: 2rem;
+  line-height: 1.05;
+  color: var(--neon-core);
+  text-shadow: 0 0 12px rgba(255, 118, 186, 0.35);
+}
+
+.drawer-footer {
+  padding-top: 20px;
+  border-top: 1px solid rgba(247, 154, 201, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lang-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lang-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.lang-switcher {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(247, 154, 201, 0.26);
+}
+
+.lang-btn {
+  min-width: 48px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.lang-btn:hover {
+  color: var(--text-light);
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, #f79ac9 0%, #e068a7 100%);
+  color: #16050d;
+  box-shadow: 0 0 14px rgba(247, 154, 201, 0.5);
+}
+
+.drawer-role {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ---------- Main Stage & Poster Column ---------- */
+.page-stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow-x: clip;
+  padding-top: calc(var(--header-h) + 26px);
+  padding-bottom: 84px;
+}
+
+.poster-column {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--column-w);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.section {
+  position: relative;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.section:focus {
+  outline: none;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 0 42px;
+}
+
+.avatar-ring {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  padding: 3px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(247, 154, 201, 0.75), rgba(255, 212, 102, 0.55));
+  box-shadow:
+    0 0 24px rgba(247, 154, 201, 0.25),
+    0 0 48px rgba(255, 190, 72, 0.14);
+}
+
+.hero-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #14080e;
+}
+
+.hero-handle {
+  margin: 16px 0 6px;
+  font-family: var(--font-body);
+  font-size: 1.7rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #f6dbe5;
+  text-shadow: 0 0 18px rgba(247, 154, 201, 0.22);
+}
+
+.hero-role {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+/* ---------- Neon Handwritten Headings ---------- */
+.neon-heading {
+  position: relative;
+  z-index: 6;
+  margin: 0 0 26px;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: clamp(2.65rem, 6vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  color: var(--neon-core);
+  text-shadow:
+    0 0 6px rgba(255, 214, 234, 0.85),
+    0 0 16px var(--neon-glow-1),
+    0 0 34px var(--neon-glow-2),
+    0 0 58px var(--neon-glow-3);
+}
+
+/* ---------- About ---------- */
+.section--about {
+  padding: 6px 0 64px;
+}
+
+.about-text {
+  max-width: 460px;
+  margin: 0 auto;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.78;
+  letter-spacing: 0.015em;
+  color: var(--text-soft);
+}
+
+/* ==========================================================================
+   VINTAGE 3D SHADED DESK LAMPS (Old overhead lamps casting warm pools)
+   ========================================================================== */
+.vintage-lamp {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  pointer-events: none;
+  perspective: 760px;
+  z-index: 9;
+}
+
+.vintage-lamp--top-right {
+  top: -36px;
+  right: -178px;
+}
+
+.vintage-lamp--bottom-left {
+  width: 320px;
+  height: 320px;
+  bottom: -102px;
+  left: -172px;
+  z-index: 9;
+}
+
+.lantern-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.vintage-lamp.has-webgl .lantern-canvas {
+  opacity: 1;
+}
+
+/* Hide CSS fallback dome once WebGL 3D lantern is active */
+.vintage-lamp.has-webgl .lamp-rig {
+  display: none;
+}
+
+/* Volumetric tungsten light cone spilled across nearby desk & paper */
+.lamp-light-pool {
+  position: absolute;
+  inset: -70px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 224, 130, 0.36) 0%,
+    rgba(255, 194, 78, 0.2) 30%,
+    rgba(232, 146, 36, 0.08) 54%,
+    transparent 74%
+  );
+  filter: blur(10px);
+  z-index: 0;
+}
+
+.lamp-rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+
+.vintage-lamp--top-right .lamp-rig {
+  transform: rotateX(16deg) rotateY(-18deg);
+}
+
+.vintage-lamp--bottom-left .lamp-rig {
+  transform: rotateX(-14deg) rotateY(18deg);
+}
+
+/* Articulated antique-bronze lamp arm extending off the desk edge */
+.lamp-arm {
+  position: absolute;
+  top: 50%;
+  width: 155px;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    #4b3d32 0%,
+    #251d18 45%,
+    #110c0a 80%,
+    #32261f 100%
+  );
+  box-shadow:
+    0 12px 20px rgba(0, 0, 0, 0.72),
+    inset 0 2px 3px rgba(255, 224, 160, 0.18);
+  transform: translateY(-50%) translateZ(-12px);
+}
+
+.vintage-lamp--top-right .lamp-arm {
+  right: -76px;
+  transform: translateY(-50%) rotate(-24deg) translateZ(-12px);
+}
+
+.vintage-lamp--bottom-left .lamp-arm {
+  left: -76px;
+  transform: translateY(-50%) rotate(22deg) translateZ(-12px);
+}
+
+/* Brass elbow joint on the arm */
+.lamp-arm::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #d8b263 0%, #86652c 55%, #2f2212 100%);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
+  transform: translateY(-50%);
+}
+
+.vintage-lamp--top-right .lamp-arm::after {
+  left: 34px;
+}
+
+.vintage-lamp--bottom-left .lamp-arm::after {
+  right: 34px;
+}
+
+/* 3D Shade Assembly */
+.lamp-shade-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+}
+
+/* Glowing warm tungsten bulb rim peeking underneath the metal dome */
+.lamp-glow-rim {
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    #fff4c2 62%,
+    var(--lamp-gold-bright) 78%,
+    #e5a63a 100%
+  );
+  box-shadow:
+    0 0 0 4px rgba(255, 224, 128, 0.88),
+    0 0 28px 10px var(--lamp-gold-mid),
+    0 0 74px 24px var(--lamp-gold-soft);
+  transform: translateZ(-2px);
+}
+
+/* Sculpted 3D vintage enamel dome sitting slightly offset to reveal the bright tungsten rim */
+.lamp-dome {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 32%, var(--lamp-bronze-light) 0%, #261e1a 28%, var(--lamp-bronze-mid) 62%, var(--lamp-bronze-dark) 92%),
+    #15100f;
+  box-shadow:
+    inset 0 3px 8px rgba(255, 228, 175, 0.2),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.85),
+    0 14px 28px rgba(0, 0, 0, 0.72);
+  border: 1.5px solid rgba(196, 152, 82, 0.32);
+  transform: translateZ(14px);
+}
+
+.vintage-lamp--top-right .lamp-dome {
+  transform: translate(5px, -3px) translateZ(14px);
+}
+
+.vintage-lamp--bottom-left .lamp-dome {
+  transform: translate(-5px, 3px) translateZ(14px);
+}
+
+/* Soft curved specular reflection on the enamel shade */
+.lamp-dome-sheen {
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 232, 184, 0.18) 0%,
+    rgba(255, 220, 150, 0.04) 32%,
+    transparent 52%
+  );
+}
+
+/* Vintage vented crown ring */
+.lamp-vent-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) translateZ(18px);
+  border: 2px dashed rgba(18, 12, 10, 0.85);
+  box-shadow:
+    0 0 0 1px rgba(215, 172, 96, 0.22),
+    inset 0 2px 6px rgba(0, 0, 0, 0.75);
+  background: radial-gradient(circle at 40% 35%, #2b211c 0%, #140f0d 75%);
+}
+
+/* Raised antique-brass finial cap at top center of the dome */
+.lamp-brass-finial {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) translateZ(26px);
+  background: radial-gradient(circle at 32% 30%, #f3d485 0%, #b88a36 48%, #4d3614 100%);
+  box-shadow:
+    0 5px 10px rgba(0, 0, 0, 0.78),
+    inset 0 1px 2px rgba(255, 248, 220, 0.65);
+}
+
+/* ==========================================================================
+   STACK SECTION — Moody Desk with Overlapping Torn Paper Sheets (Ref #1)
+   ========================================================================== */
+.section--stack {
+  padding: 14px 0 88px;
+}
+
+.desk-stack {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding-top: 8px;
+}
+
+.paper-card-wrap {
+  position: relative;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.78));
+  transform: translate3d(var(--card-shift, 0px), 0, 0) rotate(var(--card-tilt, 0deg)) scale(1);
+  transition:
+    transform 0.85s var(--ease-out),
+    filter 0.85s var(--ease-out);
+  will-change: transform, filter;
+}
+
+/* Physical overlapping stack of papers scattered on a dark desk */
+.paper-card-wrap + .paper-card-wrap {
+  margin-top: -18px;
+}
+
+.paper-card-wrap:nth-child(1) {
+  --card-shift: -8px;
+  z-index: 2;
+}
+
+.paper-card-wrap:nth-child(2) {
+  --card-shift: 10px;
+  z-index: 3;
+}
+
+.paper-card-wrap:nth-child(3) {
+  --card-shift: -9px;
+  z-index: 4;
+}
+
+.paper-card-wrap:nth-child(4) {
+  --card-shift: 7px;
+  z-index: 5;
+}
+
+.paper-card-wrap:hover,
+.paper-card-wrap:focus-within {
+  z-index: 25;
+  transform:
+    translate3d(calc(var(--card-shift, 0px) * 0.4), -12px, 0)
+    rotate(calc(var(--card-tilt, 0deg) * 0.42))
+    scale(1.038);
+  filter: drop-shadow(0 34px 56px rgba(0, 0, 0, 0.94));
+}
+
+.paper-card {
+  position: relative;
+  padding: 28px 26px 32px;
+  color: var(--paper-body);
+  background: var(--paper-bg, #d8d2c7);
+  overflow: hidden;
+  /* Moody dim desk-shadow look by default; smoothly brightens on hover/focus */
+  filter: brightness(0.45) contrast(1.06) saturate(0.88);
+  transition: filter 0.95s var(--ease-out);
+  will-change: filter;
+}
+
+.paper-card-wrap:hover .paper-card,
+.paper-card-wrap:focus-within .paper-card {
+  filter: brightness(1.07) contrast(1.02) saturate(1);
+}
+
+/* Aged paper mottling + warm lamp kiss on top-right corner */
+.paper-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 224, 146, 0.32), transparent 52%),
+    radial-gradient(circle at 14% 18%, rgba(255, 255, 255, 0.32), transparent 50%),
+    radial-gradient(circle at 82% 88%, rgba(92, 74, 58, 0.2), transparent 56%),
+    radial-gradient(circle at 22% 82%, rgba(78, 64, 54, 0.14), transparent 50%);
+  pointer-events: none;
+}
+
+.paper-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  filter: url(#paper-grain);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.paper-card--paper-ivory {
+  --paper-bg: linear-gradient(155deg, #d8d3cb 0%, #c8c1b7 56%, #beb6aa 100%);
+  clip-path: polygon(
+    0% 1.6%, 3% 0.5%, 7% 1.7%, 12% 0.4%, 17% 1.6%, 23% 0.5%, 29% 1.8%, 35% 0.3%,
+    42% 1.5%, 49% 0.5%, 56% 1.7%, 63% 0.4%, 70% 1.6%, 77% 0.5%, 84% 1.7%, 91% 0.4%, 96% 1.5%, 100% 0.7%,
+    99.2% 10%, 100% 21%, 99.1% 34%, 100% 48%, 99% 62%, 100% 76%, 99.2% 88%, 100% 98.4%,
+    95% 99.6%, 89% 98.1%, 82% 99.5%, 74% 98.3%, 66% 99.7%, 58% 98.2%, 50% 99.4%,
+    42% 98.3%, 34% 99.6%, 26% 98.2%, 18% 99.5%, 10% 98.4%, 4% 99.6%, 0.6% 98.2%,
+    0% 84%, 0.9% 67%, 0% 48%, 0.8% 30%, 0% 14%
+  );
+}
+
+.paper-card--paper-cream {
+  --paper-bg: linear-gradient(158deg, #dad4cb 0%, #cbc3b7 52%, #bfb6a9 100%);
+  clip-path: polygon(
+    0.5% 0.8%, 6% 1.9%, 13% 0.5%, 20% 1.8%, 27% 0.4%, 34% 1.6%, 42% 0.6%, 50% 1.9%,
+    58% 0.4%, 66% 1.6%, 74% 0.4%, 82% 1.8%, 90% 0.6%, 99.4% 1.7%,
+    100% 18%, 99.1% 36%, 100% 54%, 99.2% 72%, 99.8% 98.8%,
+    93% 98%, 85% 99.5%, 77% 98.2%, 69% 99.6%, 61% 98.1%, 53% 99.4%, 45% 98.3%,
+    37% 99.7%, 29% 98.1%, 21% 99.4%, 13% 98.3%, 6% 99.5%, 0.4% 98.1%,
+    0.9% 78%, 0% 56%, 0.8% 34%, 0% 16%
+  );
+}
+
+.paper-card--paper-parchment {
+  --paper-bg: linear-gradient(150deg, #e5dfd5 0%, #d8cfc1 56%, #ccc2b2 100%);
+  clip-path: polygon(
+    0% 1.4%, 6% 0.4%, 13% 1.7%, 20% 0.5%, 27% 1.9%, 34% 0.4%, 42% 1.6%, 50% 0.3%,
+    58% 1.8%, 66% 0.5%, 74% 1.7%, 82% 0.5%, 90% 1.6%, 96% 0.5%, 100% 1.4%,
+    99.2% 16%, 100% 34%, 99.1% 54%, 100% 74%, 99.4% 99%,
+    91% 98.2%, 83% 99.6%, 75% 98.4%, 67% 99.5%, 59% 98.2%, 51% 99.6%, 43% 98.3%,
+    35% 99.5%, 27% 98.2%, 19% 99.6%, 11% 98.1%, 4% 99.4%, 0% 98.4%,
+    0.8% 72%, 0% 48%, 0.7% 24%
+  );
+}
+
+.paper-card--paper-warm {
+  --paper-bg: linear-gradient(155deg, #ebe5dc 0%, #ded5c8 55%, #d3c9ba 100%);
+  clip-path: polygon(
+    0.4% 1.8%, 8% 0.5%, 16% 1.7%, 24% 0.4%, 32% 1.8%, 40% 0.5%, 48% 1.6%, 56% 0.4%,
+    64% 1.7%, 72% 0.5%, 80% 1.8%, 88% 0.4%, 95% 1.6%, 100% 0.7%,
+    99.1% 20%, 100% 42%, 99% 64%, 100% 84%, 99.3% 98.6%,
+    92% 99.6%, 84% 98.2%, 76% 99.5%, 68% 98.3%, 60% 99.6%, 52% 98.2%, 44% 99.5%,
+    36% 98.3%, 28% 99.6%, 20% 98.2%, 12% 99.4%, 5% 98.3%, 0.3% 99.4%,
+    0% 76%, 0.8% 50%, 0% 24%
+  );
+}
+
+.paper-card-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+
+/* Crisp thin ink square box matching Ref #1 (Figma / Ae / Corel Draw boxes) */
+.paper-icon-box {
+  flex: 0 0 60px;
+  width: 60px;
+  height: 60px;
+  border: 1.6px solid rgba(23, 19, 21, 0.86);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--paper-ink);
+}
+
+.paper-icon-box svg {
+  width: 38px;
+  height: 38px;
+}
+
+.paper-card-title {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.75rem, 4.4vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--paper-ink);
+}
+
+.paper-card-desc {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 14px;
+  font-family: var(--font-hand);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  text-align: justify;
+  color: var(--paper-body);
+}
+
+.paper-tags {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.paper-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  color: var(--paper-muted);
+  padding: 2px 7px;
+  border: 1px solid rgba(23, 19, 21, 0.28);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* ==========================================================================
+   PROJECTS SECTION — Tilted Hardcover Notebook + Interactive Dog-Ear (Ref #2)
+   ========================================================================== */
+.section--projects {
+  padding: 22px 0 98px;
+}
+
+.notebook-wrap {
+  position: relative;
+  z-index: 3;
+  margin-top: 12px;
+  filter: drop-shadow(0 28px 44px rgba(0, 0, 0, 0.84));
+}
+
+/* Thick dark hardcover notebook binding visible around the pages */
+.notebook-cover {
+  position: relative;
+  padding: 15px 16px 18px 20px;
+  border-radius: 10px 18px 18px 10px;
+  background:
+    radial-gradient(circle at 12% 85%, rgba(255, 200, 88, 0.16), transparent 44%),
+    linear-gradient(155deg, #1b1618 0%, #0f0c0d 55%, #070506 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    inset -3px -3px 10px rgba(0, 0, 0, 0.8);
+  transform: rotate(-2.1deg);
+  transition: transform 0.35s var(--ease-out);
+}
+
+/* Stitched spine crease on the left side of the hardcover */
+.notebook-spine {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 8px;
+  width: 6px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.65), rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+
+/* Stacked multi-page thickness peeking along right & bottom inside the dark cover */
+.notebook-pages-stack {
+  position: absolute;
+  top: 19px;
+  left: 22px;
+  right: 11px;
+  bottom: 12px;
+  border-radius: 3px 11px 11px 3px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #bfb7a9 0px,
+      #bfb7a9 1px,
+      #9c9488 1px,
+      #9c9488 2px
+    );
+  box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+/* Active cream notebook page */
+.notebook-page {
+  position: relative;
+  z-index: 2;
+  padding: 24px 26px 38px 28px;
+  border-radius: 3px 10px 10px 3px;
+  background: linear-gradient(158deg, #e1dbd1 0%, #d4cdc1 48%, #c7bfb2 100%);
+  color: var(--paper-body);
+  box-shadow:
+    inset 14px 0 22px -12px rgba(24, 18, 15, 0.28),
+    -1px 0 0 rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  min-height: 540px;
+}
+
+/* Subtle warm tungsten wash from bottom-left vintage lamp onto the lower-left notebook page */
+.notebook-lamp-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 8% 92%, rgba(255, 214, 118, 0.34) 0%, transparent 48%),
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.32) 0%, transparent 50%),
+    radial-gradient(circle at 86% 80%, rgba(76, 62, 50, 0.16) 0%, transparent 54%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sheet-grain {
+  position: absolute;
+  inset: 0;
+  filter: url(#paper-grain);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Interactive folded dog-ear corner (Ref #2 — soft cream fold overlapping top-right of preview!) */
+.dog-ear-turn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 6;
+  outline: none;
+}
+
+/* Dark cover corner peeking behind the folded page corner */
+.dog-ear-turn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(225deg, #0d0a0b 0%, #1c1718 54%, transparent 55%);
+  pointer-events: none;
+}
+
+/* Soft cream dog-ear folded triangle */
+.dog-ear-flap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(
+    225deg,
+    transparent 48.5%,
+    #cfc7ba 49.5%,
+    #ebe5db 76%,
+    #dfd8cc 100%
+  );
+  border-bottom-left-radius: 10px;
+  filter: drop-shadow(-4px 6px 8px rgba(0, 0, 0, 0.32));
+  transform-origin: top right;
+  transition: transform 0.56s var(--ease-out), filter 0.56s var(--ease-out);
+  pointer-events: none;
+}
+
+.dog-ear-turn:hover .dog-ear-flap,
+.dog-ear-turn:focus-visible .dog-ear-flap {
+  transform: scale(1.1);
+  filter: drop-shadow(-7px 10px 14px rgba(0, 0, 0, 0.44));
+}
+
+.dog-ear-turn:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--paper-ink);
+}
+
+.notebook-topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding-right: 60px;
+  margin-bottom: 10px;
+}
+
+.project-title {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.85rem, 4.8vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--paper-ink);
+}
+
+.sheet-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.project-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.project-tab {
+  min-width: 26px;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid rgba(23, 19, 21, 0.28);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--paper-muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-tab:hover {
+  border-color: var(--paper-ink);
+  color: var(--paper-ink);
+}
+
+.project-tab[aria-selected="true"] {
+  background: var(--paper-ink);
+  border-color: var(--paper-ink);
+  color: #f4eee4;
+}
+
+.project-arrows {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.sheet-arrow {
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  border: 1px solid rgba(23, 19, 21, 0.3);
+  background: rgba(255, 255, 255, 0.34);
+  color: var(--paper-ink);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sheet-arrow:hover,
+.sheet-arrow:focus-visible {
+  background: var(--paper-ink);
+  color: #f4eee4;
+  outline: 2px solid transparent;
+}
+
+.project-panel {
+  position: relative;
+  z-index: 2;
+}
+
+.project-preview-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0d090b;
+  border: 1.5px solid rgba(23, 19, 21, 0.55);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
+  margin-bottom: 18px;
+}
+
+.project-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.42s var(--ease-out), transform 0.52s var(--ease-out);
+}
+
+.project-image-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 1.75rem;
+  color: var(--neon-core);
+  background: radial-gradient(circle at 50% 40%, #24101a 0%, #0d0609 100%);
+}
+
+.project-image-fallback[hidden] {
+  display: none;
+}
+
+/* Page-turn animation state */
+.notebook-page.is-switching .project-image,
+.notebook-page.is-switching .project-body,
+.notebook-page.is-switching .project-title {
+  opacity: 0.14;
+  transform: translateX(-10px);
+}
+
+.project-title {
+  transition: opacity 0.38s var(--ease-out), transform 0.42s var(--ease-out);
+}
+
+.project-body {
+  position: relative;
+  z-index: 2;
+  transition: opacity 0.4s var(--ease-out), transform 0.44s var(--ease-out);
+}
+
+.project-summary {
+  margin: 0 0 12px;
+  font-family: var(--font-hand);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  text-align: justify;
+  color: var(--paper-body);
+}
+
+/* Classic bulleted notebook entries matching Ref #2 (• Aesthetics: ... • Use Cases: ...) */
+.project-notes {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  list-style: disc;
+}
+
+.project-note-item {
+  font-family: var(--font-hand);
+  font-size: 0.93rem;
+  line-height: 1.48;
+  color: var(--paper-body);
+}
+
+.project-note-item::marker {
+  color: var(--paper-ink);
+  font-size: 0.78em;
+}
+
+.project-note-label {
+  font-weight: 700;
+  color: var(--paper-ink);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-right: 76px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 3px;
+  border: 1.3px solid rgba(23, 19, 21, 0.52);
+  background: rgba(255, 255, 255, 0.28);
+  color: var(--paper-ink);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  background: var(--paper-ink);
+  color: #f4eee4;
+  transform: translateY(-1px);
+  outline: 2px solid transparent;
+}
+
+.notebook-page-num {
+  position: absolute;
+  bottom: 12px;
+  left: 28px;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--paper-muted);
+  opacity: 0.75;
+}
+
+/* Classic Black & Gold Fountain Pen Resting at Bottom-Right */
+.fountain-pen {
+  position: absolute;
+  right: -54px;
+  bottom: -58px;
+  width: 210px;
+  height: auto;
+  z-index: 8;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(6px 14px 12px rgba(0, 0, 0, 0.68));
+  transform: rotate(-4deg);
+  transition: transform 0.72s var(--ease-out);
+}
+
+.notebook-wrap:hover .fountain-pen {
+  transform: rotate(-1deg) translate(-5px, -4px);
+}
+
+/* ---------- Contact Footer ---------- */
+.section--contact {
+  padding: 20px 0 24px;
+  text-align: center;
+}
+
+.contact-subtitle {
+  max-width: 420px;
+  margin: 0 auto 24px;
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.68;
+  color: var(--text-soft);
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.contact-chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid rgba(247, 154, 201, 0.28);
+  background: rgba(24, 9, 16, 0.65);
+  color: var(--text-light);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-out);
+}
+
+.contact-chip:hover,
+.contact-chip:focus-visible {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 20px rgba(247, 154, 201, 0.28);
+  transform: translateY(-2px);
+  outline: 2px solid transparent;
+}
+
+.contact-chip-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neon-pink);
+}
+
+.contact-chip-value {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.footer-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* ---------- Scroll Reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.95s var(--ease-out), transform 0.95s var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Responsive (Mobile 360px+) ---------- */
+@media (max-width: 640px) {
+  .header-inner {
+    padding: 0 16px;
+  }
+
+  .poster-column {
+    padding: 0 16px;
+  }
+
+  .paper-card {
+    padding: 24px 18px 26px;
+  }
+
+  .paper-card-wrap {
+    transform: translateX(calc(var(--card-shift, 0px) * 0.4)) rotate(calc(var(--card-tilt, 0deg) * 0.52));
+  }
+
+  .paper-card-wrap + .paper-card-wrap {
+    margin-top: -12px;
+  }
+
+  .paper-card-desc,
+  .project-summary {
+    text-align: left;
+  }
+
+  .notebook-cover {
+    padding: 11px 12px 14px 14px;
+    transform: rotate(-1.1deg);
+  }
+
+  .notebook-page {
+    padding: 20px 18px 34px 20px;
+    min-height: 460px;
+  }
+
+  .dog-ear-turn,
+  .dog-ear-turn::before,
+  .dog-ear-flap {
+    width: 52px;
+    height: 52px;
+  }
+
+  .notebook-topbar {
+    padding-right: 44px;
+  }
+
+  .project-links {
+    padding-right: 36px;
+  }
+
+  .fountain-pen {
+    width: 142px;
+    height: auto;
+    right: -18px;
+    bottom: -36px;
+  }
+
+  .vintage-lamp--top-right {
+    width: 228px;
+    height: 228px;
+    right: -112px;
+    top: -12px;
+  }
+
+  .vintage-lamp--bottom-left {
+    width: 218px;
+    height: 218px;
+    left: -108px;
+    bottom: -68px;
+  }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .paper-card-wrap,
+  .paper-card,
+  .notebook-cover,
+  .notebook-page,
+  .dog-ear-flap,
+  .fountain-pen,
+  .lamp-rig,
+  .nav-drawer,
+  .drawer-backdrop,
+  .menu-bar,
+  .contact-chip,
+  .drawer-link,
+  .project-image,
+  .project-body,
+  .project-link,
+  .site-header,
+  .menu-toggle,
+  .drawer-close,
+  .lang-btn,
+  .project-tab,
+  .sheet-arrow {
+    transition: none;
+  }
+
+  .notebook-wrap:hover .fountain-pen {
+    transform: rotate(-3deg);
+  }
+
+  .contact-chip:hover {
+    transform: none;
+  }
+}

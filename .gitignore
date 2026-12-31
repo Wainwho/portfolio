@@ -1,0 +1,5 @@
+# Internal planning docs & local OS artifacts (not needed on GitHub Pages)
+docs/
+.DS_Store
+Thumbs.db
+desktop.ini
